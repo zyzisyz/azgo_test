@@ -1,0 +1,47 @@
+# 15x15 freestyle Gomoku (standard board, no forbidden moves).
+# NOTE: without Renju restrictions black is known to win with perfect play, so
+# self-play value targets become black-biased; evaluate per colour.
+game:
+  rules: gomoku
+  size: 15
+  komi: 0.0
+
+net:
+  channels: 96
+  blocks: 6
+  in_channels: 4
+  head_channels: 48
+  value_hidden: 128
+
+mcts:
+  sims: 120
+  c_puct: 2.0
+  dirichlet_alpha: 0.3
+  noise_eps: 0.25
+
+selfplay:
+  games_per_iter: 16
+  parallel_games: 16
+  temp_moves: 10
+  max_moves: 0
+
+train:
+  iterations: 30
+  steps_per_iter: 80
+  batch_size: 128
+  lr: 0.002
+  lr_min: 0.0002
+  warmup_steps: 80
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  buffer_size: 200000
+  eval_every: 5
+  eval_games: 20
+  eval_sims: 100
+  save_every: 10
+  device: cuda
+  amp: true
+  seed: 0
+  run_dir: runs/gomoku15
+  max_minutes: 0
+  log_every: 1

@@ -1,0 +1,45 @@
+# 7x7 demo run tuned for a single consumer GPU (~20-30 min).
+# For a serious run use configs/7x7.yaml (160 sims, 100 iterations).
+game:
+  size: 7
+  komi: 7.5
+
+net:
+  channels: 64
+  blocks: 4
+  in_channels: 4
+  head_channels: 32
+  value_hidden: 128
+
+mcts:
+  sims: 128
+  c_puct: 2.0
+  dirichlet_alpha: 0.3
+  noise_eps: 0.25
+
+selfplay:
+  games_per_iter: 32
+  parallel_games: 32
+  temp_moves: 12
+  max_moves: 0
+
+train:
+  iterations: 20
+  steps_per_iter: 80
+  batch_size: 128
+  lr: 0.002
+  lr_min: 0.0002
+  warmup_steps: 100
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  buffer_size: 200000
+  eval_every: 5
+  eval_games: 20
+  eval_sims: 128
+  save_every: 10
+  device: cuda
+  amp: true
+  seed: 0
+  run_dir: runs/7x7-demo
+  max_minutes: 0
+  log_every: 1

@@ -1,0 +1,44 @@
+# Tiny config for a fast end-to-end smoke test (a few minutes on CPU or GPU).
+game:
+  size: 5
+  komi: 3.5
+
+net:
+  channels: 32
+  blocks: 2
+  in_channels: 4
+  head_channels: 16
+  value_hidden: 64
+
+mcts:
+  sims: 60
+  c_puct: 2.0
+  dirichlet_alpha: 0.3
+  noise_eps: 0.25
+
+selfplay:
+  games_per_iter: 8
+  parallel_games: 8
+  temp_moves: 6
+  max_moves: 0
+
+train:
+  iterations: 20
+  steps_per_iter: 20
+  batch_size: 64
+  lr: 0.002
+  lr_min: 0.0002
+  warmup_steps: 20
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  buffer_size: 50000
+  eval_every: 5
+  eval_games: 10
+  eval_sims: 60
+  save_every: 5
+  device: cuda
+  amp: true
+  seed: 0
+  run_dir: runs/5x5-debug
+  max_minutes: 0
+  log_every: 1

@@ -1,0 +1,44 @@
+# 7x7 main experiment configuration.
+game:
+  size: 7
+  komi: 7.5
+
+net:
+  channels: 64
+  blocks: 4
+  in_channels: 4
+  head_channels: 32
+  value_hidden: 128
+
+mcts:
+  sims: 160
+  c_puct: 2.0
+  dirichlet_alpha: 0.3
+  noise_eps: 0.25
+
+selfplay:
+  games_per_iter: 32
+  parallel_games: 16
+  temp_moves: 12
+  max_moves: 0
+
+train:
+  iterations: 100
+  steps_per_iter: 100
+  batch_size: 128
+  lr: 0.002
+  lr_min: 0.0002
+  warmup_steps: 100
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  buffer_size: 200000
+  eval_every: 10
+  eval_games: 20
+  eval_sims: 100
+  save_every: 10
+  device: cuda
+  amp: true
+  seed: 0
+  run_dir: runs/7x7
+  max_minutes: 0
+  log_every: 1
